@@ -1,0 +1,16 @@
+x <- c(17.88,28.92,33.00,41.52,42.12,45.60,48.40,51.84,51.96,54.12,55.56,67.80,
+       68.64,68.64,68.88,84.12,93.12,98.64,105.12,105.84,127.92,128.04,173.40)
+y <- log(x)
+qqnorm(y); qqline(y)
+shapiro.test(y)
+
+mu <- mean(y)
+sigma <- sqrt(mean((y-mu)^2))
+mu; sigma
+
+t <- seq(0.1,500,0.1)
+R <- 1 - plnorm(t, mu, sigma)
+h <- dlnorm(t, mu, sigma)/R
+par(mfrow=c(1,2))
+plot(t, R, type="l", main="Reliability")
+plot(t, h, type="l", main="Hazard rate")
