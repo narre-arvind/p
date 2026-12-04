@@ -1,0 +1,17 @@
+x <- c(0.35,0.59,0.96,0.99,1.69,1.97,2.07,2.58,2.71,2.90,3.67,3.99,5.35,13.77)
+n <- length(x)
+xbar <- mean(x)
+s <- log(xbar) - mean(log(x))
+k <- (3 - s + sqrt((s-3)^2 + 24*s))/(12*s)
+
+for(i in 1:100){
+  f <- log(k) - digamma(k) - s
+  fp <- 1/k - trigamma(k)
+  k <- k - f/fp
+}
+theta <- xbar/k
+k; theta
+
+t <- seq(0.01,15,0.01)
+R <- 1 - pgamma(t, shape=k, scale=theta)
+plot(t, R, type="l")
