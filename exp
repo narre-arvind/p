@@ -1,0 +1,14 @@
+x <- c(50,60,80,150,180,190,250,320,400,480)
+T <- sum(x) + 140*800
+theta <- T/10
+t <- seq(0,20000,1)
+plot(t, exp(-t/theta), type="l")
+
+y <- c(85,151,280,376,492,520,623,715,820,914)
+T2 <- sum(y) + 50*914
+theta2 <- T2/10
+R_mle <- exp(-t/theta2)
+R_umvue <- (1-t/T2)^9
+plot(t, R_mle, type="l", col="blue")
+lines(t, R_umvue, col="red")
+t[which.max(abs(R_mle-R_umvue))]
