@@ -1,0 +1,19 @@
+v <- c(80,100,120)
+d <- list(c(1700,2448,3230,3445,3538,5809),
+          c(1090,1907,2147,2645,2903,3357,4135),
+          c(630,848,1121,1307,1321,1357,1984,2331))
+n <- 8
+r <- sapply(d, length)
+T <- sapply(d, function(z) sum(z) + (n-length(z))*max(z))
+
+negll <- function(p) {
+  th <- exp(p[1]) * v^(-p[2])
+  sum(r*log(th) + T/th)
+}
+fit <- optim(c(10,1), negll, method="BFGS")
+c <- exp(fit$par[1]); p <- fit$par[2]
+c; p
+
+theta50 <- c * 50^(-p)
+theta50
+exp(-10000/theta50)
